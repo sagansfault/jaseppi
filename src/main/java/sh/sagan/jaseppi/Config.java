@@ -5,6 +5,8 @@ public class Config {
     private String discordToken;
     private String deeplAPIKey;
     private String youtubeRefreshToken;
+    private String youtubeCipherUrl;
+    private String youtubeCipherPassword;
 
     public Config() {
 
@@ -20,5 +22,13 @@ public class Config {
 
     public String getYoutubeRefreshToken() {
         return youtubeRefreshToken;
+    }
+
+    public String getYoutubeCipherUrl() {
+        return youtubeCipherUrl;
+    }
+
+    public String getYoutubeCipherPassword() {
+        return youtubeCipherPassword;
     }
 }
