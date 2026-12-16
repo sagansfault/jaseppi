@@ -1,5 +1,6 @@
 {
   "discordToken": "a",
   "deeplAPIKey": "b",
-  "youtubeRefreshToken": "c"
+  "youtubeRefreshToken": "c",
+  "youtubeCipherUrl": "http://localhost:8001"
 }
