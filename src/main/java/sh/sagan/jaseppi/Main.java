@@ -21,7 +21,7 @@ public class Main {
             .setPrettyPrinting()
             .create();
 
-    static void main() {
+    static void main() throws InterruptedException {
         String read;
         try {
             read = new String(Files.readAllBytes(Path.of("config.json")));
@@ -37,6 +37,8 @@ public class Main {
                 .enableCache(CacheFlag.VOICE_STATE)
                 .setAudioModuleConfig(new AudioModuleConfig().withDaveSessionFactory(new JDaveSessionFactory()))
                 .build();
+        // build() returns before the bot has logged in and received its servers, so getGuildById returns null until then.
+        jda.awaitReady();
         Jaseppi jaseppi = Jaseppi.create(jda, config);
     }
 }
