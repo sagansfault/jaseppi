@@ -1,0 +1,20 @@
+services:
+  jaseppi:
+    build: .
+    container_name: jaseppi
+    restart: unless-stopped
+    volumes:
+      # The real config.json lives on the Pi, next to this file, and never goes into the image.
+      - ./config.json:/usr/app/config.json:ro
+    depends_on:
+      - yt-cipher
+
+  yt-cipher:
+    image: ghcr.io/kikkia/yt-cipher:master
+    container_name: yt-cipher
+    restart: unless-stopped
+    environment:
+      # yt-cipher's README says only the IAS player script works reliably right now.
+      - OVERRIDE_PLAYER_VARIANT=IAS
+    # No "ports:" on purpose. Only the jaseppi container can reach this, at http://yt-cipher:8001,
+    # so it needs no password.

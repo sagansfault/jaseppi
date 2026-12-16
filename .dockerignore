@@ -3,3 +3,6 @@ target
 **\dependency-reduced-pom.xml
 **\.idea
 fly.toml
+# Keep secrets and git history out of the build. The container gets config.json from docker-compose.yml instead.
+config.json
+.git

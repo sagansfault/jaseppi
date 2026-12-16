@@ -1,12 +1,20 @@
-FROM maven:3.9.9-amazoncorretto-21-debian AS build
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    git
-RUN git clone https://github.com/sagansfault/sf6j.git /usr/src/sf6j
-RUN mvn -f /usr/src/sf6j/pom.xml clean package install
-COPY src /usr/src/app/src
-COPY pom.xml /usr/src/app
-RUN mvn -f /usr/src/app/pom.xml clean package
+FROM maven:3.9-eclipse-temurin-25 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 
-FROM amazoncorretto:21
-COPY --from=build /usr/src/app/target/jaseppi-0.1.0.jar /usr/app/jaseppi-0.1.0.jar
-CMD ["java","-jar","/usr/app/jaseppi-0.1.0.jar"]
+# sf6j is not on any Maven repository, so build it and install it into this image's local Maven repository.
+# Docker caches this step: to pick up new sf6j commits, rebuild with "docker compose build --no-cache jaseppi".
+RUN git clone https://github.com/sagansfault/sf6j.git /usr/src/sf6j
+RUN mvn -B -f /usr/src/sf6j/pom.xml clean install
+
+# Download the bot's libraries before copying the source, so a code-only change reuses this cached step.
+WORKDIR /usr/src/app
+COPY pom.xml .
+RUN mvn -B dependency:resolve dependency:resolve-plugins
+COPY src src
+RUN mvn -B clean package
+
+FROM eclipse-temurin:25-jre
+WORKDIR /usr/app
+COPY --from=build /usr/src/app/target/jaseppi-0.1.0.jar jaseppi.jar
+# The bot reads config.json from this folder. docker-compose.yml mounts the Pi's config.json here.
+CMD ["java", "-jar", "jaseppi.jar"]
