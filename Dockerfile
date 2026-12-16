@@ -17,4 +17,5 @@ FROM eclipse-temurin:25-jre
 WORKDIR /usr/app
 COPY --from=build /usr/src/app/target/jaseppi-0.1.0.jar jaseppi.jar
 # The bot reads config.json from this folder. docker-compose.yml mounts the Pi's config.json here.
-CMD ["java", "-jar", "jaseppi.jar"]
+# jdave loads Discord's native voice encryption library, which newer Java versions only allow when native access is turned on.
+CMD ["java", "--enable-native-access=ALL-UNNAMED", "-jar", "jaseppi.jar"]

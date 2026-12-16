@@ -7,7 +7,6 @@ import com.sedmelluq.discord.lavaplayer.source.AudioSourceManager;
 import com.sedmelluq.discord.lavaplayer.source.AudioSourceManagers;
 import dev.lavalink.youtube.YoutubeAudioSourceManager;
 import dev.lavalink.youtube.YoutubeSourceOptions;
-import dev.lavalink.youtube.clients.AndroidVr;
 import dev.lavalink.youtube.clients.AndroidVrWithThumbnail;
 import dev.lavalink.youtube.clients.MusicWithThumbnail;
 import dev.lavalink.youtube.clients.Tv;
@@ -27,16 +26,6 @@ public class JaseppiAudioManager {
         this.audioPlayerManager = new DefaultAudioPlayerManager();
 
         Config config = jaseppi.getConfig();
-
-        // YouTube bot-checks the ANDROID_VR client at the version youtube-source ships (1.60.19, still in 1.18.2).
-        // Reporting a newer app version makes it playable again: https://github.com/lavalink-devs/youtube-source/issues/255
-        // Every request copies BASE_CONFIG, so changing it once here applies to all of them. Remove once a release bumps it.
-        AndroidVr.CLIENT_VERSION = "1.65.10";
-        AndroidVr.BASE_CONFIG
-                .withUserAgent(String.format(
-                        "com.google.android.apps.youtube.vr.oculus/%s (Linux; U; Android %s; eureka-user Build/SQ3A.220605.009.A1) gzip",
-                        AndroidVr.CLIENT_VERSION, AndroidVr.ANDROID_VERSION.getOsVersion()))
-                .withClientField("clientVersion", AndroidVr.CLIENT_VERSION);
 
         // Optional: a yt-cipher server (https://github.com/kikkia/yt-cipher) unlocks stream links when the built-in decoder falls behind YouTube.
         YoutubeSourceOptions youtubeOptions = new YoutubeSourceOptions().setAllowSearch(true);

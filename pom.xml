@@ -62,6 +62,10 @@
             <id>lavalink</id>
             <url>https://maven.lavalink.dev/releases</url>
         </repository>
+        <repository>
+            <id>lavalink-snapshots</id>
+            <url>https://maven.lavalink.dev/snapshots</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -78,7 +82,9 @@
         <dependency>
             <groupId>dev.lavalink.youtube</groupId>
             <artifactId>v2</artifactId>
-            <version>1.18.2</version>
+            <!-- Snapshot of commit 7e11ffa (5 Dec 2026): 1.18.2 has no fix for the TV client being refused or for ANDROID_VR
+                 being bot-checked. Go back to a normal version number once a release after 1.18.2 is out. -->
+            <version>7e11ffa8e378047f92cf6f61306be769d3bddb80-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>club.minnced</groupId>
